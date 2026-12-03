@@ -1,16 +1,10 @@
 require("dotenv").config();
 
-const express = require("express");
+const connectDB = require('./config/db')
 
-const app = express();
-
-app.use(express.json());
-
-app.get('/health', (req, res) => {
-  res.json({ status: 'ok', service: 'auth' });
-});
-
+const app = require('./app')
 const PORT = process.env.PORT || 4001;
-app.listen(PORT, () => {
+
+connectDB().then(() => app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
-});
+})).catch(err => { console.error(err); process.exit(1); })
