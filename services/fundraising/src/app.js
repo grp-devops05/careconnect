@@ -12,10 +12,10 @@ app.use(express.json());
 
 app.get('/health', (req, res) => res.json({ status: 'ok', service: 'fundraising' }));
 
-app.use('/public', publicRoutes);
-app.use('/campaigns', campaignRoutes);
-app.use('/entries', entryRoutes);
-app.use('/summary', summaryRoutes);
+app.use('/api/public', publicRoutes);
+app.use('/api/campaigns', campaignRoutes);
+app.use('/api/entries', entryRoutes);
+app.use('/api/summary', summaryRoutes);
 
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
 
