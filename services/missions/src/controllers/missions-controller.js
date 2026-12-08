@@ -21,9 +21,22 @@ const createMission = async (req, res) => {
 const getMissions = async (req, res) => {
   try {
     const filter = req.query.status ? { status: req.query.status } : {};
+
+    if (req.query.search) {
+      const text = req.query.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+      filter.$or = [
+        { title: { $regex: text, $options: 'i' } },
+        { location: { $regex: text, $options: 'i' } },
+      ];
+    }
+
     const missions = await Mission.find(filter).sort({ date: -1, createdAt: -1 });
     const spent = await spentByMission(missions.map((m) => m._id));
-    res.status(200).json(missions.map((m) => withSpending(m, spent.get(String(m._id)) || 0)));
+
+    res.status(200).json(
+      missions.map((m) => withSpending(m, spent.get(String(m._id)) || 0))
+    );
   } catch (error) {
     handleError(res, error);
   }
